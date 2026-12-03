@@ -20,4 +20,10 @@
 <string name="vpn_title">About the VPN permission</string>
 <string name="vpn_body">Android requires the VPN permission for local DNS filtering. This is a local-only VPN: no external server is used, and only DNS requests are routed through the app. Games set to Bypass are excluded completely, so anti-cheat and game traffic are never touched.</string>
 <string name="continue_">Continue</string><string name="cancel">Cancel</string><string name="notif_text">Blocked %1$d requests</string>
+<string name="chart_title">Blocked per minute (last 30 min)</string>
+<string name="top_title">Top blocked domains</string>
+<string name="app_rules">Rules</string><string name="close">Close</string>
+<string name="import_file">Import list from file</string><string name="lists_title">Filter lists</string>
+<string name="boot_start">Start protection after reboot</string>
+<string name="reset">Reset statistics and imported files</string>
 </resources>

@@ -1,21 +1,33 @@
 package com.gameadshield.dns
 
-/** Thread-safe domain matcher. Matches a domain and all its subdomains. Allow rules win over block rules. */
+class AppSets(val block: Set<String>, val allow: Set<String>)
+
+/** Thread-safe domain matcher. Matches a domain and all its subdomains.
+ *  Priority: per-app allow > per-app block > global allow > global block > lists. */
 class BlocklistEngine {
     @Volatile private var lists: Set<String> = emptySet()
     @Volatile private var customBlock: Set<String> = emptySet()
     @Volatile private var customAllow: Set<String> = emptySet()
+    @Volatile private var apps: Map<String, AppSets> = emptyMap()
 
+    val hasAppRules get() = apps.isNotEmpty()
     fun setLists(s: Set<String>) { lists = s }
     fun setCustom(block: Set<String>, allow: Set<String>) { customBlock = block; customAllow = allow }
+    fun setAppRules(m: Map<String, AppSets>) { apps = m }
 
-    fun isBlocked(raw: String): Boolean {
+    fun isBlocked(raw: String, pkg: String? = null): Boolean {
         val n = raw.lowercase().trimEnd('.')
+        val a = if (pkg != null) apps[pkg] else null
+        if (a != null) {
+            if (matches(a.allow, n)) return false
+            if (matches(a.block, n)) return true
+        }
         if (matches(customAllow, n)) return false
         return matches(customBlock, n) || matches(lists, n)
     }
 
     private fun matches(set: Set<String>, name: String): Boolean {
+        if (set.isEmpty()) return false
         var d = name
         while (true) {
             if (d in set) return true

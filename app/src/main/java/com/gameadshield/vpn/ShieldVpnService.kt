@@ -6,8 +6,11 @@ import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
+import android.net.ConnectivityManager
 import android.net.VpnService
+import android.os.Build
 import android.os.ParcelFileDescriptor
+import android.system.OsConstants
 import androidx.core.app.NotificationCompat
 import com.gameadshield.Engine
 import com.gameadshield.R
@@ -20,6 +23,7 @@ import java.io.FileOutputStream
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
+import java.net.InetSocketAddress
 import java.util.concurrent.Executors
 
 /**
@@ -41,12 +45,15 @@ class ShieldVpnService : VpnService() {
     private lateinit var settings: Settings
     @Volatile private var foreground: String? = null
     @Volatile private var filterPkgs: Set<String> = emptySet()
+    @Volatile private var gaming = false           // cached: avoids decrypting prefs on every query
+    @Volatile private var upstream = "1.1.1.1"
     private var bypass: Set<String>? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == STOP) { shutdown(); return START_NOT_STICKY }
         if (running.value) return START_STICKY
         settings = Settings(this)
+        gaming = settings.gamingMode; upstream = settings.upstreamDns
         running.value = true
         scope.launch {
             AppDb.get(this@ShieldVpnService).profiles().all().collect { list ->
@@ -58,7 +65,8 @@ class ShieldVpnService : VpnService() {
         scope.launch {
             var last = -1L
             while (isActive) {
-                if (settings.gamingMode) foreground = foregroundApp() ?: foreground
+                gaming = settings.gamingMode; upstream = settings.upstreamDns
+                if (gaming) foreground = foregroundApp() ?: foreground
                 val n = Stats.blocked.value
                 if (n != last) { last = n; notify(n) }
                 delay(3000)
@@ -77,7 +85,8 @@ class ShieldVpnService : VpnService() {
         Thread { loop(fd) }.apply { isDaemon = true }.start()
     }
 
-    private fun filteringActive() = !settings.gamingMode || (foreground in filterPkgs)
+    /** In Gaming Mode only selected games are filtered; otherwise everything not bypassed is. */
+    private fun filteringActive(pkg: String?) = !gaming || ((pkg ?: foreground) in filterPkgs)
 
     private fun loop(fd: ParcelFileDescriptor) {
         val ins = FileInputStream(fd.fileDescriptor)
@@ -91,6 +100,19 @@ class ShieldVpnService : VpnService() {
         }
     }
 
+    /** Best effort (Android 10+): which app sent this DNS query? Null when unknown. */
+    private fun ownerPkg(p: ByteArray, ihl: Int): String? {
+        if (Build.VERSION.SDK_INT < 29) return null
+        return try {
+            val cm = getSystemService(ConnectivityManager::class.java)
+            val sp = ((p[ihl].toInt() and 255) shl 8) or (p[ihl + 1].toInt() and 255)
+            val src = InetSocketAddress(InetAddress.getByAddress(p.copyOfRange(12, 16)), sp)
+            val dst = InetSocketAddress(InetAddress.getByAddress(p.copyOfRange(16, 20)), 53)
+            val uid = cm.getConnectionOwnerUid(OsConstants.IPPROTO_UDP, src, dst)
+            if (uid < 0) null else packageManager.getPackagesForUid(uid)?.firstOrNull()?.takeIf { it != "android" }
+        } catch (_: Exception) { null }
+    }
+
     private fun handle(p: ByteArray, outs: FileOutputStream) {
         if ((p[0].toInt() shr 4) != 4) return
         val ihl = (p[0].toInt() and 0x0f) * 4
@@ -98,7 +120,8 @@ class ShieldVpnService : VpnService() {
         if ((((p[ihl + 2].toInt() and 255) shl 8) or (p[ihl + 3].toInt() and 255)) != 53) return
         val dns = p.copyOfRange(ihl + 8, p.size)
         val name = Dns.qname(dns) ?: return
-        val block = filteringActive() && Engine.core.isBlocked(name)
+        val pkg = if (gaming || Engine.core.hasAppRules) ownerPkg(p, ihl) else null
+        val block = filteringActive(pkg) && Engine.core.isBlocked(name, pkg)
         Stats.record(name, block)
         if (block) { write(outs, Dns.wrap(p, ihl, Dns.nxdomain(dns))); return }
         pool.execute {
@@ -106,7 +129,7 @@ class ShieldVpnService : VpnService() {
                 DatagramSocket().use { s ->
                     protect(s)                                  // keep upstream traffic outside the tunnel
                     s.soTimeout = 4000
-                    val up = InetAddress.getByName(settings.upstreamDns)   // IP literal: no lookup
+                    val up = InetAddress.getByName(upstream)    // IP literal: no lookup
                     s.send(DatagramPacket(dns, dns.size, up, 53))
                     val r = ByteArray(4096)
                     val pk = DatagramPacket(r, r.size)

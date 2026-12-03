@@ -3,10 +3,10 @@ package com.gameadshield
 import android.app.Application
 import androidx.work.*
 import com.gameadshield.data.*
+import com.gameadshield.dns.AppSets
 import com.gameadshield.dns.BlocklistEngine
 import com.gameadshield.work.FilterUpdateWorker
 import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.collect
 import java.io.File
 import java.util.concurrent.TimeUnit
 
@@ -33,6 +33,13 @@ class App : Application() {
         scope.launch {
             AppDb.get(this@App).rules().all().collect { r ->
                 Engine.core.setCustom(r.filter { !it.allow }.map { it.domain }.toSet(), r.filter { it.allow }.map { it.domain }.toSet())
+            }
+        }
+        scope.launch {
+            AppDb.get(this@App).appRules().all().collect { all ->
+                Engine.core.setAppRules(all.groupBy { it.pkg }.mapValues { (_, l) ->
+                    AppSets(l.filter { !it.allow }.map { it.domain }.toSet(), l.filter { it.allow }.map { it.domain }.toSet())
+                })
             }
         }
         schedule(s.autoUpdate)

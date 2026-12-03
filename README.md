@@ -29,10 +29,15 @@ Local DNS ad/tracker filter for Android (Kotlin, Compose, MVVM, Room, WorkManage
 - DNS filtering cannot block same-domain ads, rewarded ads (blocking may break rewards), or ads bundled in game assets.
 - Apps using DNS-over-HTTPS / hard-coded resolvers, or a strict "Private DNS" setting, bypass the filter. IPv6 DNS is not intercepted.
 - Gaming Mode detection relies on Usage Access and has ~3 s latency; "auto-activate" can't be instant under Android permission limits.
-- Not implemented: start-on-boot / always-on tile, per-game custom rule sets (profiles are Filter/Bypass only), traffic graphs over time, import of local list files.
+- Per-game rules and Gaming Mode identify the app behind a DNS query with `getConnectionOwnerUid` (Android 10+). On some devices system DNS hides the app, so it falls back to the foreground app (≈3 s latency).
+- Start-on-boot works only if VPN permission was granted before; Android may delay it on some vendors (battery optimisation).
+- Quick Settings tile: add it from the shade's edit menu ("Game Ad Shield").
 
 ## Build the APK without installing anything (GitHub Actions)
 1. Create a free GitHub repository and upload the contents of this folder (keep the `.github` folder).
 2. Open the **Actions** tab → **Build APK** → wait for it to finish (a few minutes).
 3. Download `GameAdShield-debug-apk` from the run's Artifacts, unzip it, and install `app-debug.apk` on your phone (allow "Install unknown apps").
 If the build fails, send me the error log and I'll fix the code.
+
+## v1.1 additions
+Per-game custom block/allow rules, blocked-per-minute chart, top blocked domains, import lists from a local file, list management, start on boot, Quick Settings tile, cached settings for lower CPU per query.

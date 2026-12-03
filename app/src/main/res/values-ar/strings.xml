@@ -20,4 +20,10 @@
 <string name="vpn_title">عن إذن VPN</string>
 <string name="vpn_body">يتطلب أندرويد إذن VPN للتصفية المحلية عبر DNS. هذا VPN محلي فقط: لا يوجد خادم خارجي، وتمر عبره طلبات DNS فقط. الألعاب في وضع التجاوز مستثناة بالكامل، فلا يتأثر نظام مكافحة الغش أو اتصال اللعبة.</string>
 <string name="continue_">متابعة</string><string name="cancel">إلغاء</string><string name="notif_text">تم حظر %1$d طلب</string>
+<string name="chart_title">المحظور في الدقيقة (آخر 30 دقيقة)</string>
+<string name="top_title">أكثر النطاقات حظرًا</string>
+<string name="app_rules">قواعد</string><string name="close">إغلاق</string>
+<string name="import_file">استيراد قائمة من ملف</string><string name="lists_title">قوائم الفلترة</string>
+<string name="boot_start">تشغيل الحماية بعد إعادة التشغيل</string>
+<string name="reset">إعادة ضبط الإحصائيات والملفات المستوردة</string>
 </resources>
