@@ -1,0 +1,23 @@
+<resources>
+<string name="app_name">Game Ad Shield</string>
+<string name="tab_home">Home</string><string name="tab_games">Games</string><string name="tab_rules">Rules</string><string name="tab_settings">Settings</string>
+<string name="on_status">Protection active</string><string name="off_status">Protection off — tap to enable</string>
+<string name="blocked">Blocked</string><string name="queries">DNS queries</string><string name="percent">Blocked %</string>
+<string name="recent">Live DNS activity</string>
+<string name="limits_title">What this app can and cannot do</string>
+<string name="limits_body">Game Ad Shield filters ads at the DNS level, locally on your device. It cannot reliably remove: ads served from the same domain as game content, rewarded ads (blocking them can stop rewards), or ads embedded in game assets. No filter can block every ad. If a game breaks, set it to Bypass.</string>
+<string name="gaming_mode">Gaming Mode</string>
+<string name="gaming_desc">Filter only while a selected game is in the foreground. Needs Usage Access to detect the game.</string>
+<string name="usage_access">Grant Usage Access</string>
+<string name="none">Off</string><string name="filter">Filter</string><string name="bypass">Bypass</string>
+<string name="domain">Domain (example.com)</string><string name="block">Block</string><string name="allow">Allow</string>
+<string name="list_url">Filter list URL (https)</string><string name="add_list">Add list</string>
+<string name="update_now">Update filter lists now</string><string name="updating">Updating…</string>
+<string name="dns_server">Upstream DNS server (IPv4)</string><string name="save">Save</string>
+<string name="auto_update">Automatic daily filter updates</string><string name="language">Language</string>
+<string name="privacy_title">Privacy</string>
+<string name="privacy_body">No personal data is collected, sold or shared. DNS filtering runs locally; your traffic is never sent to a VPN server. Only DNS lookups pass through the local tunnel, and allowed lookups go straight to your chosen DNS server.</string>
+<string name="vpn_title">About the VPN permission</string>
+<string name="vpn_body">Android requires the VPN permission for local DNS filtering. This is a local-only VPN: no external server is used, and only DNS requests are routed through the app. Games set to Bypass are excluded completely, so anti-cheat and game traffic are never touched.</string>
+<string name="continue_">Continue</string><string name="cancel">Cancel</string><string name="notif_text">Blocked %1$d requests</string>
+</resources>

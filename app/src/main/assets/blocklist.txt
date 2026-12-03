@@ -1,0 +1,14 @@
+# Starter list (full lists are downloaded by the updater)
+doubleclick.net
+googleadservices.com
+googlesyndication.com
+adservice.google.com
+ads.mopub.com
+adcolony.com
+vungle.com
+chartboost.com
+inmobi.com
+startapp.com
+ads.unity3d.com
+unityads.unity3d.com
+applovin.com

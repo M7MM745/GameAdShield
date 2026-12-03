@@ -1,0 +1,23 @@
+<resources>
+<string name="app_name">درع إعلانات الألعاب</string>
+<string name="tab_home">الرئيسية</string><string name="tab_games">الألعاب</string><string name="tab_rules">القواعد</string><string name="tab_settings">الإعدادات</string>
+<string name="on_status">الحماية مفعّلة</string><string name="off_status">الحماية متوقفة — اضغط للتفعيل</string>
+<string name="blocked">المحظور</string><string name="queries">طلبات DNS</string><string name="percent">نسبة الحظر</string>
+<string name="recent">نشاط DNS المباشر</string>
+<string name="limits_title">ما يستطيع التطبيق وما لا يستطيع</string>
+<string name="limits_body">يقوم Game Ad Shield بتصفية الإعلانات على مستوى DNS محليًا على جهازك. لا يمكنه إزالة الإعلانات الموجودة على نفس نطاق محتوى اللعبة، ولا الإعلانات المكافِئة (حظرها قد يمنع المكافآت)، ولا الإعلانات المضمّنة داخل ملفات اللعبة. لا يوجد مرشح يحظر كل الإعلانات. إذا تعطلت لعبة، اختر لها وضع التجاوز.</string>
+<string name="gaming_mode">وضع الألعاب</string>
+<string name="gaming_desc">التصفية فقط أثناء تشغيل لعبة مختارة في المقدمة. يحتاج إذن الوصول إلى الاستخدام لاكتشاف اللعبة.</string>
+<string name="usage_access">منح إذن الوصول للاستخدام</string>
+<string name="none">إيقاف</string><string name="filter">تصفية</string><string name="bypass">تجاوز</string>
+<string name="domain">النطاق (example.com)</string><string name="block">حظر</string><string name="allow">سماح</string>
+<string name="list_url">رابط قائمة المرشحات (https)</string><string name="add_list">إضافة قائمة</string>
+<string name="update_now">تحديث قوائم الحظر الآن</string><string name="updating">جارٍ التحديث…</string>
+<string name="dns_server">خادم DNS (IPv4)</string><string name="save">حفظ</string>
+<string name="auto_update">تحديث تلقائي يومي للقوائم</string><string name="language">اللغة</string>
+<string name="privacy_title">الخصوصية</string>
+<string name="privacy_body">لا نجمع أي بيانات شخصية ولا نبيعها ولا نشاركها. تتم التصفية محليًا ولا يُرسل أي اتصال إلى خادم VPN. فقط طلبات DNS تمر عبر النفق المحلي، والطلبات المسموحة تذهب مباشرة إلى خادم DNS الذي تختاره.</string>
+<string name="vpn_title">عن إذن VPN</string>
+<string name="vpn_body">يتطلب أندرويد إذن VPN للتصفية المحلية عبر DNS. هذا VPN محلي فقط: لا يوجد خادم خارجي، وتمر عبره طلبات DNS فقط. الألعاب في وضع التجاوز مستثناة بالكامل، فلا يتأثر نظام مكافحة الغش أو اتصال اللعبة.</string>
+<string name="continue_">متابعة</string><string name="cancel">إلغاء</string><string name="notif_text">تم حظر %1$d طلب</string>
+</resources>
